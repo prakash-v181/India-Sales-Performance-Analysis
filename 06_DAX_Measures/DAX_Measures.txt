@@ -1,0 +1,98 @@
+INDIA SALES PERFORMANCE ANALYSIS
+DAX MEASURES
+
+Power BI table name used in these formulas:
+'India_Sales_Performance_Analysi'
+
+IMPORTANT:
+1. These measures use the table name shown in the Power BI Data pane.
+2. In Power BI Desktop, select Modeling (or Home) > New measure, then paste one measure at a time.
+3. If your table name is different, replace 'India_Sales_Performance_Analysi' with the exact table name in your model.
+4. Format currency measures as INR (₹), percentage measures as Percentage, and count measures as Whole number.
+
+============================================================
+1. CORE KPI MEASURES
+============================================================
+
+Total Sales =
+SUM('India_Sales_Performance_Analysi'[NetSales_INR])
+
+Total Profit =
+SUM('India_Sales_Performance_Analysi'[Profit_INR])
+
+Total Orders =
+DISTINCTCOUNT('India_Sales_Performance_Analysi'[OrderID])
+
+Total Quantity =
+SUM('India_Sales_Performance_Analysi'[Quantity])
+
+============================================================
+2. FINANCIAL MEASURES
+============================================================
+
+Total Cost =
+SUM('India_Sales_Performance_Analysi'[Cost_INR])
+
+Total GST =
+SUM('India_Sales_Performance_Analysi'[GSTAmount_INR])
+
+Total Invoice Value =
+SUM('India_Sales_Performance_Analysi'[InvoiceValue_INR])
+
+Total Discount =
+SUM('India_Sales_Performance_Analysi'[DiscountAmount_INR])
+
+============================================================
+3. AVERAGE AND PROFITABILITY MEASURES
+============================================================
+
+Average Sales per Order =
+DIVIDE([Total Sales], [Total Orders], 0)
+
+Average Profit per Order =
+DIVIDE([Total Profit], [Total Orders], 0)
+
+Profit Margin % =
+DIVIDE([Total Profit], [Total Sales], 0)
+
+Discount % of Sales =
+DIVIDE([Total Discount], [Total Sales], 0)
+
+============================================================
+4. DATA VALIDATION MEASURES
+============================================================
+
+Imported Rows =
+COUNTROWS('India_Sales_Performance_Analysi')
+
+Distinct Order IDs =
+DISTINCTCOUNT('India_Sales_Performance_Analysi'[OrderID])
+
+Blank Order IDs =
+COUNTBLANK('India_Sales_Performance_Analysi'[OrderID])
+
+Potential Duplicate Order IDs =
+[Imported Rows] - [Distinct Order IDs]
+
+NOTE ON ORDER COUNT:
+Use Total Orders (DISTINCTCOUNT) for the dashboard KPI, not Count of OrderID.
+The imported row count and distinct order count should be checked against the MySQL result. The screenshots previously showed 2,001 rows in Power BI and 2,000 records in MySQL, so investigate the difference before publishing. Do not hard-code either total into a measure.
+
+============================================================
+5. SUGGESTED FORMATTING
+============================================================
+
+Total Sales             Currency / INR (₹), 2 decimal places
+Total Profit            Currency / INR (₹), 2 decimal places
+Total Orders            Whole number, 0 decimal places
+Total Quantity          Whole number, 0 decimal places
+Total Cost              Currency / INR (₹), 2 decimal places
+Total GST               Currency / INR (₹), 2 decimal places
+Total Invoice Value     Currency / INR (₹), 2 decimal places
+Total Discount          Currency / INR (₹), 2 decimal places
+Average Sales per Order Currency / INR (₹), 2 decimal places
+Average Profit per Order Currency / INR (₹), 2 decimal places
+Profit Margin %         Percentage, 2 decimal places
+Discount % of Sales     Percentage, 2 decimal places
+
+END OF DAX MEASURES
