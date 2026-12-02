@@ -147,7 +147,7 @@ The Power BI file is the editable report. The screenshots are static previews an
 
 ### Power BI Executive Summary
 
-![Power BI Executive Summary](05_Dashboard_Screenshots/dashboard-final.png.png)
+![Power BI Executive Summary](05_Dashboard_Screenshots/dashboard-final.png)
 
 ### Excel Dashboard
 
